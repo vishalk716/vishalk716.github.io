@@ -47,7 +47,7 @@
 
         <section class="album-section" id="architecture">
             <h2 class="title">System Architecture</h2>
-            <p class="album-section-intro">The system uses two similar communication nodes. Each node can send and receive messages.</p>
+            <p class="album-section-intro">The system uses two similar communication nodes. Each node has its own 4×4 matrix keypad connected through a PCF8574 I/O expander, so either node can create a custom message or choose a predefined emergency message. Each node can send and receive messages.</p>
             <div class="node-flow">
                 <div class="node-box">
                     <span class="node-label">NODE A</span>
@@ -94,22 +94,54 @@
             </div>
         </section>
 
+        <section class="album-section" id="message-input">
+            <h2 class="title">Keypad Message Input</h2>
+            <div class="album-two-col">
+                <div class="album-panel">
+                    <h3>Custom Text Message</h3>
+                    <p>The user types a custom message with multi-tap keypad input. The PCF8574 reads the 4×4 keypad and transfers key states to the ESP8266 over the I²C bus. The OLED provides a preview of the composed message before it is sent.</p>
+                </div>
+                <div class="album-panel">
+                    <h3>Predefined Emergency Messages</h3>
+                    <p>For faster emergency communication, the user can select a ready-made message instead of typing the full text.</p>
+                    <ul>
+                        <li>HELP! EMERGENCY</li>
+                        <li>NEED MEDICAL HELP</li>
+                        <li>NEED FOOD</li>
+                        <li>NEED WATER</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="album-panel keypad-controls">
+                <h3>Keypad Controls</h3>
+                <ul>
+                    <li><strong>A:</strong> Open the predefined SOS message menu</li>
+                    <li><strong>B:</strong> Move to the next predefined message</li>
+                    <li><strong>C:</strong> Clear the current message</li>
+                    <li><strong>D:</strong> Cancel / exit the menu</li>
+                    <li><strong>0:</strong> Insert a space while typing</li>
+                    <li><strong>*:</strong> Delete the previous character (backspace)</li>
+                    <li><strong>#:</strong> Send the selected or typed message</li>
+                </ul>
+            </div>
+        </section>
+
         <section class="album-section" id="workflow">
             <h2 class="title">How It Works</h2>
             <div class="album-steps">
-                <div><b>1</b><p>The user enters a short text message using Node A’s 4×4 matrix keypad, connected through the PCF8574 I/O expander.</p></div>
-                <div><b>2</b><p>The ESP8266 processes the message and prepares it for transmission.</p></div>
-                <div><b>3</b><p>The RA-02 sends the data through the LoRa radio link.</p></div>
-                <div><b>4</b><p>The RA-02 at Node B receives the data and passes it to its ESP8266.</p></div>
-                <div><b>5</b><p>The receiving ESP8266 processes the text and displays it on the OLED.</p></div>
-                <div><b>6</b><p>The same process runs in reverse; the keypad and PCF8574 at Node B allow the receiver to compose and send a reply.</p></div>
+                <div><b>1</b><p>The user chooses custom multi-tap typing or opens the predefined emergency-message menu using the 4×4 keypad.</p></div>
+                <div><b>2</b><p>The PCF8574 reads the keypad inputs and communicates them to the ESP8266 through I²C. The selected or typed message is previewed on the OLED.</p></div>
+                <div><b>3</b><p>The user presses # to send. The ESP8266 prepares the message and passes the data to the SX1278 RA-02 LoRa transceiver.</p></div>
+                <div><b>4</b><p>The RA-02 transmits the message over the LoRa wireless link to the other node.</p></div>
+                <div><b>5</b><p>The receiving RA-02 passes the received data to its ESP8266, which processes the text and displays it on the OLED.</p></div>
+                <div><b>6</b><p>The receiving user can reply using that node’s own keypad and PCF8574. The same process works in the opposite direction.</p></div>
             </div>
         </section>
 
         <section class="album-section">
             <h2 class="title">Key Features and Future Scope</h2>
             <div class="album-two-col">
-                <div class="album-panel"><h3>Design Goals</h3><ul><li>Offline, direct text communication</li><li>Two-way communication between two nodes</li><li>No dependence on cellular data or internet</li><li>Readable message output on OLED</li><li>Low-power operation as a design goal</li></ul></div>
+                <div class="album-panel"><h3>Design Goals</h3><ul><li>Offline, direct text communication</li><li>Two-way communication between two nodes</li><li>No dependence on cellular data or internet</li><li>Custom text entry using multi-tap keypad input</li><li>Predefined emergency messages for quick sending</li><li>Readable message preview and received output on OLED</li><li>Low-power operation as a design goal</li></ul></div>
                 <div class="album-panel"><h3>Future Enhancements</h3><ul><li>Mesh networking for multiple nodes</li><li>Message encryption and device authentication</li><li>GPS location sharing</li><li>Smartphone connectivity</li><li>Improved power management and battery operation</li></ul></div>
             </div>
         </section>
@@ -117,7 +149,7 @@
         <section class="album-section album-disclaimer">
             <h2 class="title">Project Status</h2>
             <div class="album-panel">
-                <p>ResQNet has been successfully developed as an offline, LoRa-based two-node text communication prototype. The project brings together ESP8266 NodeMCU controllers, SX1278 RA-02 LoRa transceivers, and 0.96-inch OLED displays to support direct, two-way message communication without depending on internet or cellular networks.</p>
+                <p>ResQNet has been successfully developed as an offline, LoRa-based two-node text communication prototype. Each node integrates an ESP8266 NodeMCU, SX1278 RA-02 LoRa transceiver, 0.96-inch OLED display, 4×4 matrix keypad, and PCF8574 I/O expander. Users can compose custom text with multi-tap keypad input or select predefined emergency messages, preview the message on the OLED, and send it directly to the other node without depending on internet or cellular networks.</p>
             </div>
         </section>
         <div class="album-footer"><a class="btn" href="index.html"><i class="ri-arrow-left-line"></i> Back to Portfolio</a></div>
