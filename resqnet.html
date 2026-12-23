@@ -33,7 +33,7 @@
             <h2>Offline Disaster Communication Device Using LoRa Technology</h2>
             <p class="album-intro">ResQNet is designed to support short, two-way text communication between two nearby nodes when cellular networks or internet connectivity are unavailable. It uses LoRa radio communication and a small OLED display to make emergency messaging simple and readable.</p>
             <div class="album-tags">
-                <span>ESP8266 NodeMCU</span><span>SX1278 RA-02</span><span>433 MHz LoRa</span><span>0.96-inch OLED</span>
+                <span>ESP8266 NodeMCU</span><span>SX1278 RA-02</span><span>433 MHz LoRa</span><span>0.96-inch OLED</span><span>4×4 Matrix Keypad</span><span>PCF8574 I/O Expander</span>
             </div>
             <div class="album-status"><span></span> Prototype development / simulation stage</div>
         </section>
@@ -51,7 +51,11 @@
             <div class="node-flow">
                 <div class="node-box">
                     <span class="node-label">NODE A</span>
-                    <strong>Message Input</strong>
+                    <strong>4×4 Matrix Keypad</strong>
+                    <small>Message input</small>
+                    <i class="ri-arrow-down-line"></i>
+                    <strong>PCF8574 I/O Expander</strong>
+                    <small>Reads keypad using I²C</small>
                     <i class="ri-arrow-down-line"></i>
                     <strong>ESP8266 NodeMCU</strong>
                     <small>Processes the text</small>
@@ -68,11 +72,14 @@
                     <strong>ESP8266 NodeMCU</strong>
                     <small>Processes received text</small>
                     <i class="ri-arrow-down-line"></i>
+                    <strong>PCF8574 + Matrix Keypad</strong>
+                    <small>Allows the user to compose a reply</small>
+                    <i class="ri-arrow-down-line"></i>
                     <strong>0.96-inch OLED</strong>
                     <small>Displays the message</small>
                 </div>
             </div>
-            <p class="album-note">Node A and Node B have the same basic hardware arrangement, allowing communication in both directions. The OLED is connected to the controller through I²C, while the LoRa module communicates through SPI.</p>
+            <p class="album-note">Node A and Node B have the same basic hardware arrangement, allowing communication in both directions. The PCF8574 keypad expander and OLED use the I²C bus (SDA/SCL), while the LoRa module communicates through SPI. The keypad and PCF8574 are present at both nodes for two-way message entry.</p>
         </section>
 
         <section class="album-section" id="hardware">
@@ -82,19 +89,20 @@
                 <article class="album-component"><span>02</span><i class="ri-radar-line"></i><h3>SX1278 RA-02</h3><p>LoRa transceiver module used to send and receive short data packets over the 433 MHz radio band.</p></article>
                 <article class="album-component"><span>03</span><i class="ri-tv-2-line"></i><h3>0.96-inch OLED</h3><p>Compact display used to show received text so that messages can be read directly on the device.</p></article>
                 <article class="album-component"><span>04</span><i class="ri-circuit-board-line"></i><h3>Power Supply</h3><p>Provides suitable regulated power to the controller, radio module, and display. Voltage requirements must be checked for each module.</p></article>
-                <article class="album-component"><span>05</span><i class="ri-keyboard-line"></i><h3>Matrix Keypad</h3><p>Used to enter text messages on the device before transmission. Each node has a keypad input so users can compose messages for two-way communication.</p></article>
+                <article class="album-component"><span>05</span><i class="ri-keyboard-line"></i><h3>4×4 Matrix Keypad</h3><p>Provides the user interface for entering text messages. A separate keypad is used at each node so either side can compose and send a message.</p></article>
+                <article class="album-component"><span>06</span><i class="ri-cpu-line"></i><h3>PCF8574 I/O Expander</h3><p>An 8-bit I²C GPIO expander that interfaces the matrix keypad with the ESP8266, reducing the number of direct controller pins required. The keypad expander communicates over SDA and SCL.</p></article>
             </div>
         </section>
 
         <section class="album-section" id="workflow">
             <h2 class="title">How It Works</h2>
             <div class="album-steps">
-                <div><b>1</b><p>The user enters a short text message on Node A.</p></div>
+                <div><b>1</b><p>The user enters a short text message using Node A’s 4×4 matrix keypad, connected through the PCF8574 I/O expander.</p></div>
                 <div><b>2</b><p>The ESP8266 processes the message and prepares it for transmission.</p></div>
                 <div><b>3</b><p>The RA-02 sends the data through the LoRa radio link.</p></div>
                 <div><b>4</b><p>The RA-02 at Node B receives the data and passes it to its ESP8266.</p></div>
                 <div><b>5</b><p>The receiving ESP8266 processes the text and displays it on the OLED.</p></div>
-                <div><b>6</b><p>The same process can run in reverse for two-way messaging.</p></div>
+                <div><b>6</b><p>The same process runs in reverse; the keypad and PCF8574 at Node B allow the receiver to compose and send a reply.</p></div>
             </div>
         </section>
 
