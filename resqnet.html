@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ResQNet - an offline two-node LoRa text communication project by Vishal Kotalwar.">
+    <title>ResQNet Project Album | Vishal Kotalwar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="blur blur1"></div>
+    <div class="blur blur2"></div>
+
+    <header>
+        <a class="logo" href="index.html" aria-label="Back to portfolio">VK.</a>
+        <nav class="album-nav">
+            <a href="index.html">Portfolio Home</a>
+            <a href="#overview">Overview</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#hardware">Hardware</a>
+            <a href="#workflow">Working</a>
+        </nav>
+        <a class="album-back" href="index.html"><i class="ri-arrow-left-line"></i> Back</a>
+    </header>
+
+    <main class="album-page">
+        <section class="album-hero" id="overview">
+            <span class="tag">Final-Year Engineering Project</span>
+            <p class="album-kicker">PROJECT ALBUM · 01</p>
+            <h1>ResQ<span>Net</span></h1>
+            <h2>Offline Disaster Communication Device Using LoRa Technology</h2>
+            <p class="album-intro">ResQNet is designed to support short, two-way text communication between two nearby nodes when cellular networks or internet connectivity are unavailable. It uses LoRa radio communication and a small OLED display to make emergency messaging simple and readable.</p>
+            <div class="album-tags">
+                <span>ESP8266 NodeMCU</span><span>SX1278 RA-02</span><span>433 MHz LoRa</span><span>0.96-inch OLED</span>
+            </div>
+            <div class="album-status"><span></span> Prototype development / simulation stage</div>
+        </section>
+
+        <section class="album-section">
+            <h2 class="title">Problem Statement</h2>
+            <div class="album-panel">
+                <p>During disasters and in remote locations, communication may be disrupted due to a lack of cellular network or internet access. ResQNet aims to provide a simple offline method for exchanging short text messages directly between two devices using LoRa technology.</p>
+            </div>
+        </section>
+
+        <section class="album-section" id="architecture">
+            <h2 class="title">System Architecture</h2>
+            <p class="album-section-intro">The system uses two similar communication nodes. Each node can send and receive messages.</p>
+            <div class="node-flow">
+                <div class="node-box">
+                    <span class="node-label">NODE A</span>
+                    <strong>Message Input</strong>
+                    <i class="ri-arrow-down-line"></i>
+                    <strong>ESP8266 NodeMCU</strong>
+                    <small>Processes the text</small>
+                    <i class="ri-arrow-down-line"></i>
+                    <strong>SX1278 RA-02</strong>
+                    <small>LoRa transmission / reception</small>
+                </div>
+                <div class="radio-link"><i class="ri-radio-tower-line"></i><span>LoRa wireless link</span><small>Direct node-to-node communication</small></div>
+                <div class="node-box">
+                    <span class="node-label">NODE B</span>
+                    <strong>SX1278 RA-02</strong>
+                    <small>Receives the LoRa packet</small>
+                    <i class="ri-arrow-down-line"></i>
+                    <strong>ESP8266 NodeMCU</strong>
+                    <small>Processes received text</small>
+                    <i class="ri-arrow-down-line"></i>
+                    <strong>0.96-inch OLED</strong>
+                    <small>Displays the message</small>
+                </div>
+            </div>
+            <p class="album-note">Node A and Node B have the same basic hardware arrangement, allowing communication in both directions. The OLED is connected to the controller through I²C, while the LoRa module communicates through SPI.</p>
+        </section>
+
+        <section class="album-section" id="hardware">
+            <h2 class="title">Hardware Components</h2>
+            <div class="album-component-grid">
+                <article class="album-component"><span>01</span><i class="ri-cpu-line"></i><h3>ESP8266 NodeMCU</h3><p>Main microcontroller. It accepts message data, controls the LoRa module, and manages the display.</p></article>
+                <article class="album-component"><span>02</span><i class="ri-radar-line"></i><h3>SX1278 RA-02</h3><p>LoRa transceiver module used to send and receive short data packets over the 433 MHz radio band.</p></article>
+                <article class="album-component"><span>03</span><i class="ri-tv-2-line"></i><h3>0.96-inch OLED</h3><p>Compact display used to show received text so that messages can be read directly on the device.</p></article>
+                <article class="album-component"><span>04</span><i class="ri-circuit-board-line"></i><h3>Power Supply</h3><p>Provides suitable regulated power to the controller, radio module, and display. Voltage requirements must be checked for each module.</p></article>
+            </div>
+        </section>
+
+        <section class="album-section" id="workflow">
+            <h2 class="title">How It Works</h2>
+            <div class="album-steps">
+                <div><b>1</b><p>The user enters a short text message on Node A.</p></div>
+                <div><b>2</b><p>The ESP8266 processes the message and prepares it for transmission.</p></div>
+                <div><b>3</b><p>The RA-02 sends the data through the LoRa radio link.</p></div>
+                <div><b>4</b><p>The RA-02 at Node B receives the data and passes it to its ESP8266.</p></div>
+                <div><b>5</b><p>The receiving ESP8266 processes the text and displays it on the OLED.</p></div>
+                <div><b>6</b><p>The same process can run in reverse for two-way messaging.</p></div>
+            </div>
+        </section>
+
+        <section class="album-section">
+            <h2 class="title">Key Features and Future Scope</h2>
+            <div class="album-two-col">
+                <div class="album-panel"><h3>Design Goals</h3><ul><li>Offline, direct text communication</li><li>Two-way communication between two nodes</li><li>No dependence on cellular data or internet</li><li>Readable message output on OLED</li><li>Low-power operation as a design goal</li></ul></div>
+                <div class="album-panel"><h3>Future Enhancements</h3><ul><li>Mesh networking for multiple nodes</li><li>Message encryption and device authentication</li><li>GPS location sharing</li><li>Smartphone connectivity</li><li>Improved power management and battery operation</li></ul></div>
+            </div>
+        </section>
+
+        <section class="album-section album-disclaimer">
+            <h2 class="title">Project Status</h2>
+            <div class="album-panel">
+                <p>This page describes the intended system design and communication workflow. Full hardware validation, range measurements, and final demonstration results will be added after testing with the physical components. No hardware test results are claimed here.</p>
+            </div>
+        </section>
+        <div class="album-footer"><a class="btn" href="index.html"><i class="ri-arrow-left-line"></i> Back to Portfolio</a></div>
+    </main>
+    <footer><h3>Vishal Kotalwar</h3><p>Electronics & Telecommunication · Embedded Systems · IoT</p><p>© 2026 Vishal Kotalwar. All Rights Reserved.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
