@@ -18,21 +18,21 @@
 </header>
 <main class="album-page">
 <section class="album-hero" id="overview">
-<span class="tag">Academic Project · Proposed Design</span><p class="album-kicker">PROJECT ALBUM 02</p>
+<span class="tag">Academic Hardware Project</span><p class="album-kicker">PROJECT ALBUM 02</p>
 <h1>Smart Home Automation</h1><h2>Bluetooth-Based Appliance Control Using Arduino Uno</h2>
-<p class="album-intro">An academic design concept for controlling household electrical loads from a smartphone over Bluetooth. An Arduino Uno receives commands through an HC-05 module and operates appliances through a 2-channel relay module.</p>
+<p class="album-intro">A hardware-based home automation project that demonstrates wireless control of two electrical loads from a smartphone. The Arduino Uno receives Bluetooth commands through an HC-05 module and operates the corresponding relay channels.</p>
 </section>
 <section class="album-section"><h2 class="title">Problem Statement</h2><div class="album-panel"><p>Conventional home appliances are generally operated using individual manual switches. A centralized control approach can make basic appliance operation more convenient and accessible, especially when a user wants to control multiple loads from one place.</p></div></section>
 <section class="album-section"><h2 class="title">Project Objectives</h2><div class="album-panel"><ul>
-<li>Develop an Arduino Uno-based concept for smartphone-controlled appliances.</li>
+<li>Implement smartphone-based wireless control of electrical loads.</li>
 <li>Use Bluetooth communication to receive ON/OFF commands.</li>
 <li>Control two independent loads using a 2-channel relay module.</li>
-<li>Demonstrate a simple, low-cost approach to basic home automation.</li>
+<li>Interface a microcontroller with a Bluetooth module and relay driver.</li>
 </ul></div></section>
-<section class="album-section" id="components"><h2 class="title">Proposed Hardware Components</h2>
+<section class="album-section" id="components"><h2 class="title">Hardware Components</h2>
 <div class="album-two-col">
 <div class="album-panel"><h3>Controller and Communication</h3><ul><li><b>Arduino Uno:</b> Main controller that reads commands and controls the outputs.</li><li><b>HC-05 Bluetooth module:</b> Provides wireless serial communication between the smartphone and Arduino.</li><li><b>Smartphone:</b> Sends appliance control commands through a Bluetooth terminal or controller app.</li></ul></div>
-<div class="album-panel"><h3>Switching and Supporting Parts</h3><ul><li><b>2-channel relay module:</b> Provides two independently controlled switching channels.</li><li><b>Two demo loads:</b> Represent appliances such as a light and a fan.</li><li><b>Power supply:</b> Supplies the controller and modules according to their requirements.</li><li><b>Breadboard and jumper wires:</b> Used for low-voltage circuit connections.</li></ul></div>
+<div class="album-panel"><h3>Switching and Supporting Parts</h3><ul><li><b>2-channel relay module:</b> Provides two independently controlled switching channels.</li><li><b>Two electrical loads:</b> Connected to the relay channels for independent switching demonstration.</li><li><b>Power supply:</b> Supplies the controller and modules according to their requirements.</li><li><b>Breadboard and jumper wires:</b> Used for low-voltage circuit connections.</li></ul></div>
 </div></section>
 <section class="album-section"><h2 class="title">System Architecture</h2><div class="album-panel">
 <div class="album-steps">
@@ -49,10 +49,10 @@
 <div><b>4</b><p>The Arduino program checks the received command and sets the corresponding output.</p></div>
 <div><b>5</b><p>The relay channel changes state and controls the connected demo load. The same process is used for Load 2.</p></div>
 </div></section>
-<section class="album-section"><h2 class="title">Proposed Control Commands</h2><div class="album-two-col">
+<section class="album-section"><h2 class="title">Bluetooth Control Logic</h2><div class="album-two-col">
 <div class="album-panel"><h3>Load 1</h3><ul><li>Send <b>1</b> to turn ON.</li><li>Send <b>0</b> to turn OFF.</li></ul></div>
 <div class="album-panel"><h3>Load 2</h3><ul><li>Send <b>2</b> to turn ON.</li><li>Send <b>3</b> to turn OFF.</li></ul></div>
-</div><p class="album-note">These are example command mappings for the proposed design; the final firmware and app command format can be selected during implementation.</p></section>
+</div><p class="album-note">The command characters shown above are illustrative examples of a simple serial-control scheme. The exact command mapping depends on the controller program used in the hardware setup.</p></section>
 <section class="album-section"><h2 class="title">Software and Communication</h2><div class="album-panel"><ul>
 <li><b>Arduino IDE:</b> Used to write and upload the controller program.</li>
 <li><b>Arduino C/C++:</b> Used for command handling and relay output control.</li>
@@ -64,7 +64,9 @@
 <div class="album-panel"><h3>Considerations</h3><ul><li>Bluetooth control is intended for a nearby operating range.</li><li>HC-05 does not provide internet-based remote access.</li><li>Relay ratings and electrical isolation must be considered for real appliances.</li><li>Use low-voltage demo loads for safe learning and demonstration.</li></ul></div>
 </div></section>
 <section class="album-section"><h2 class="title">Future Enhancements</h2><div class="album-panel"><ul><li>Add more relay channels to control additional loads.</li><li>Introduce Wi-Fi connectivity for network-based control.</li><li>Add timers and scheduled switching.</li><li>Integrate sensors for automatic lighting or environmental control.</li><li>Add secure user authorization and improved status feedback.</li></ul></div></section>
-<section class="album-section"><h2 class="title">Project Scope</h2><div class="album-panel"><p>This portfolio entry documents an academic project concept and its proposed system design. The Arduino Uno, HC-05 and 2-channel relay configuration is presented as the selected design; physical construction and hardware test results are not claimed.</p></div></section>
+<section class="album-section"><h2 class="title">Hardware Implementation</h2><div class="album-panel"><p>The project was carried out as an academic hardware implementation using an Arduino Uno, HC-05 Bluetooth module and a 2-channel relay module. The controller receives wireless serial commands from a paired smartphone and changes the relay outputs to switch the connected loads. This setup demonstrates the integration of embedded programming, Bluetooth communication and output interfacing.</p></div></section>
+<section class="album-section"><h2 class="title">Skills Demonstrated</h2><div class="album-panel"><ul><li>Arduino Uno programming using Arduino IDE.</li><li>Serial communication between a Bluetooth module and microcontroller.</li><li>Relay-module interfacing and digital output control.</li><li>System integration of controller, wireless input and switching outputs.</li><li>Basic troubleshooting of an embedded hardware setup.</li></ul></div></section>
+<section class="album-section"><h2 class="title">Project Scope</h2><div class="album-panel"><p>This academic project demonstrates local smartphone-based control of two electrical loads using Bluetooth. The design is intended for a demonstration-scale setup; Bluetooth range and relay electrical ratings determine practical operating limits. Internet-based remote access is outside the scope of this Bluetooth implementation.</p></div></section>
 <div class="album-footer"><a class="btn" href="index.html#projects"><i class="ri-arrow-left-line"></i> Back to Projects</a></div>
 </main>
 <footer><h3>Vishal Kotalwar</h3><p>Electronics &amp; Telecommunication · Embedded Systems · IoT</p><p>© 2026 Vishal Kotalwar. All Rights Reserved.</p></footer>
