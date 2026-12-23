@@ -509,3 +509,55 @@ footer p{
     }
 
 }
+
+/* =========================
+   RESQNET PROJECT ALBUM
+========================= */
+.project-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.project-link h3{color:#fff}
+.project-open{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:#38bdf8}
+.album-nav{display:flex;gap:22px}
+.album-nav a,.album-back{color:#fff;text-decoration:none;font-weight:500}
+.album-back{color:#38bdf8}
+.album-page{padding-top:100px}
+.album-hero{min-height:75vh;padding:100px 8% 70px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.album-kicker{color:#38bdf8;letter-spacing:3px;font-size:12px;font-weight:700;margin-bottom:12px}
+.album-hero h1{font-size:clamp(56px,9vw,100px);line-height:1.05}
+.album-hero h1 span{color:#38bdf8}
+.album-hero h2{font-size:clamp(20px,3vw,30px);color:#cbd5e1;margin:18px 0;max-width:850px}
+.album-intro,.album-section-intro{max-width:850px;color:#cbd5e1;line-height:1.9}
+.album-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.album-tags span{border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);padding:8px 14px;border-radius:30px;color:#bae6fd;font-size:13px}
+.album-status{margin-top:25px;color:#9ca3af;font-size:13px}
+.album-status span{display:inline-block;width:8px;height:8px;background:#fbbf24;border-radius:50%;margin-right:8px}
+.album-section{padding:65px 8%}
+.album-section .title{margin-bottom:35px}
+.album-panel,.album-component,.node-box{background:#111827;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:30px}
+.album-panel p,.album-panel li{color:#cbd5e1;line-height:1.9}
+.album-panel h3{color:#38bdf8;margin-bottom:15px}
+.node-flow{display:grid;grid-template-columns:1fr .7fr 1fr;gap:22px;align-items:center}
+.node-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;min-height:330px;justify-content:center}
+.node-box strong{font-size:16px}
+.node-box small{color:#9ca3af}
+.node-box i{font-size:23px;color:#38bdf8}
+.node-label{font-size:12px;letter-spacing:2px;color:#38bdf8;font-weight:700}
+.radio-link{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;color:#38bdf8}
+.radio-link i{font-size:48px}
+.radio-link span{font-weight:600}
+.radio-link small{color:#9ca3af;line-height:1.5}
+.album-note{color:#9ca3af;line-height:1.8;margin-top:22px}
+.album-component-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.album-component{position:relative}
+.album-component>span{color:#38bdf8;font-size:13px;font-weight:700}
+.album-component>i{display:block;font-size:36px;color:#38bdf8;margin:18px 0}
+.album-component h3{margin-bottom:10px}
+.album-component p{color:#cbd5e1;line-height:1.75;font-size:14px}
+.album-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.album-steps>div{display:flex;align-items:flex-start;gap:16px;background:#111827;padding:22px;border-radius:16px}
+.album-steps b{flex:0 0 34px;height:34px;display:grid;place-items:center;background:#2563eb;border-radius:50%}
+.album-steps p{color:#cbd5e1;line-height:1.7}
+.album-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.album-panel ul{padding-left:20px}
+.album-footer{text-align:center;padding:35px 8% 80px}
+@media(max-width:900px){.album-nav{display:none}.node-flow{grid-template-columns:1fr}.radio-link{padding:12px}.album-steps,.album-two-col{grid-template-columns:1fr}}
+@media(max-width:600px){.album-hero{padding:100px 6% 55px}.album-section{padding:55px 6%}.album-panel,.album-component{padding:22px}}
