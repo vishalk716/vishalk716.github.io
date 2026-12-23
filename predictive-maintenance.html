@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="An academic system concept focused on monitoring equipment condition and identifying abnormal operating patterns. By observing parameters such as temperature, vibration or current, a predictive-maintenance approach can support earlier inspection and maintenance planning.">
+<meta name="description" content="An ESP32-based IoT predictive maintenance project using DHT11 temperature, current and vibration sensing, an I2C LCD, buzzer alerts and ThingSpeak cloud monitoring.">
 <title>Predictive Maintenance System | Vishal Kotalwar</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
@@ -13,27 +13,34 @@
 <div class="blur blur1"></div><div class="blur blur2"></div>
 <header>
 <a class="logo" href="index.html" aria-label="Back to portfolio">VK.</a>
-<nav class="album-nav"><a href="index.html">Portfolio Home</a><a href="#overview">Overview</a><a href="#working">Working</a><a href="#features">Features</a></nav>
+<nav class="album-nav"><a href="index.html">Portfolio Home</a><a href="#overview">Overview</a><a href="#components">Components</a><a href="#working">Working</a><a href="#features">Features</a></nav>
 <a class="album-back" href="index.html"><i class="ri-arrow-left-line"></i> Back</a>
 </header>
 <main class="album-page">
 <section class="album-hero" id="overview">
-<span class="tag">Academic Project</span><p class="album-kicker">PROJECT ALBUM</p>
-<h1>Predictive Maintenance System</h1><h2>Condition Monitoring and Early Failure Prediction</h2>
-<p class="album-intro">A data-driven monitoring concept that observes equipment condition and uses collected information to estimate when a failure may occur, supporting maintenance before an unexpected breakdown.</p>
+<span class="tag">Academic Mini Project</span><p class="album-kicker">PROJECT ALBUM</p>
+<h1>IoT-Based Predictive Maintenance System</h1><h2>ESP32 Machine Condition Monitoring with ThingSpeak</h2>
+<p class="album-intro">An ESP32-based monitoring system developed to observe machine operating conditions through temperature, current and vibration sensing. Sensor readings are displayed locally, uploaded to the ThingSpeak cloud over Wi-Fi and used to trigger an alert when a monitored parameter crosses its set threshold.</p>
 </section>
-<section class="album-section"><h2 class="title">Problem Statement</h2><div class="album-panel"><p>Unexpected equipment faults can cause downtime, production delays and additional repair costs. Periodic maintenance may not always detect developing faults between inspections. Condition monitoring helps identify warning signs earlier.</p></div></section>
-<section class="album-section"><h2 class="title">Project Objectives</h2><div class="album-panel"><ul><li>Observe selected operating parameters of equipment.</li><li>Identify changes that may indicate abnormal operation.</li><li>Present condition information in a readable form.</li><li>Support timely inspection and maintenance decisions.</li></ul></div></section>
-<section class="album-section" id="components"><h2 class="title">System Elements</h2><div class="album-two-col"><div class="album-panel"><h3>Data Collection</h3><ul><li><b>Sensing/monitoring inputs:</b> Parameters such as temperature, vibration or current may be observed, depending on the equipment.</li><li><b>Equipment under observation:</b> The motor or machine whose operating condition is monitored.</li></ul></div><div class="album-panel"><h3>Processing and Output</h3><ul><li><b>Controller or processing unit:</b> Collects and processes the available readings.</li><li><b>Monitoring interface:</b> Presents readings and abnormal-condition indications.</li><li><b>Alert mechanism:</b> Can notify the user when a selected condition threshold is crossed.</li></ul></div></div></section>
-<section class="album-section" id="working"><h2 class="title">Working Concept</h2><div class="album-steps"><div><b>1</b><p>Sensors or monitoring sources collect equipment-condition information.</p></div>
-<div><b>2</b><p>The system receives and organizes the collected readings.</p></div>
-<div><b>3</b><p>The readings are observed for unusual patterns or condition changes.</p></div>
-<div><b>4</b><p>A possible maintenance need is identified from the available condition data.</p></div>
-<div><b>5</b><p>A maintenance alert or recommendation can be provided for timely inspection.</p></div></div></section>
-<section class="album-section"><h2 class="title">Monitoring Parameters</h2><div class="album-panel"><p>Common condition indicators include temperature rise, excessive vibration and abnormal current consumption. The relevant parameters depend on the type of machine and the sensors available. A threshold-based warning is an introductory approach; reliable failure prediction requires suitable historical data and validation.</p></div></section>
-<section class="album-section" id="features"><h2 class="title">Key Features and Applications</h2>
-<div class="album-two-col"><div class="album-panel"><h3>Key Features</h3><ul><li>Condition-based monitoring</li><li>Observation of equipment-condition trends</li><li>Early indication of abnormal behaviour</li><li>Maintenance planning support</li><li>Reduced risk of unexpected downtime</li></ul></div><div class="album-panel"><h3>Applications</h3><ul><li>Industrial machinery monitoring</li><li>Motors and rotating equipment</li><li>Production and facility maintenance</li></ul></div></div></section>
-<section class="album-section"><h2 class="title">Future Enhancements</h2><div class="album-panel"><ul><li>Machine-learning-based prediction</li><li>Historical trend dashboards</li><li>Remote alerts and notifications</li><li>Integration with maintenance-management systems</li></ul></div></section>
+<section class="album-section"><h2 class="title">Problem Statement</h2><div class="album-panel"><p>Unexpected machine failures can interrupt production, increase repair costs and reduce equipment life. Conventional maintenance approaches may not continuously reflect the actual operating condition of a machine. This project addresses the need for continuous condition monitoring and early indication of abnormal operating conditions.</p></div></section>
+<section class="album-section"><h2 class="title">Project Objectives</h2><div class="album-panel"><ul><li>Monitor machine-related temperature, current and vibration parameters.</li><li>Process sensor readings using an ESP32 microcontroller.</li><li>Display live readings on a local LCD.</li><li>Upload monitored data to ThingSpeak using Wi-Fi for remote observation.</li><li>Activate a buzzer when a monitored parameter crosses its defined threshold.</li></ul></div></section>
+<section class="album-section" id="components"><h2 class="title">Hardware and Software Components</h2>
+<div class="album-two-col">
+<div class="album-panel"><h3>Hardware Components</h3><ul><li><b>ESP32 NodeMCU:</b> Main controller; reads sensor inputs, processes values and provides Wi-Fi connectivity.</li><li><b>DHT11 temperature sensor:</b> Measures the surrounding temperature.</li><li><b>Current sensor:</b> Provides an output corresponding to current consumption.</li><li><b>Vibration sensor:</b> Detects vibration activity that may indicate abnormal machine movement.</li><li><b>16×2 I2C LCD:</b> Displays temperature, current and vibration readings locally.</li><li><b>Buzzer:</b> Provides an audible warning when the defined fault condition is detected.</li><li><b>Micro-USB cable and jumper wires:</b> Used for powering/programming and circuit connections.</li></ul></div>
+<div class="album-panel"><h3>Software and Cloud</h3><ul><li><b>Arduino IDE:</b> Used for writing and uploading the ESP32 program.</li><li><b>Embedded C/C++ firmware:</b> Reads sensors, updates the LCD and evaluates threshold conditions.</li><li><b>Wi-Fi:</b> Transfers the monitored readings to the cloud.</li><li><b>ThingSpeak:</b> Stores and visualizes temperature, current and vibration data through channel fields.</li><li><b>Libraries:</b> WiFi, ThingSpeak, DHT, Wire and LiquidCrystal_I2C.</li></ul></div>
+</div></section>
+<section class="album-section" id="working"><h2 class="title">System Working</h2><div class="album-steps">
+<div><b>1</b><p>The DHT11, current sensor and vibration sensor provide the machine-condition readings to the ESP32.</p></div>
+<div><b>2</b><p>The ESP32 reads and processes the sensor values in its firmware.</p></div>
+<div><b>3</b><p>The 16×2 I2C LCD displays the temperature, current and vibration status for local monitoring.</p></div>
+<div><b>4</b><p>The firmware checks the readings against the configured limits. The documented code uses a temperature threshold of 33°C, a current threshold of 2.0 A and a HIGH vibration signal as alert conditions.</p></div>
+<div><b>5</b><p>If any of these conditions is detected, the ESP32 switches the buzzer ON; otherwise, the buzzer remains OFF.</p></div>
+<div><b>6</b><p>Using Wi-Fi, the ESP32 sends temperature, current and vibration values to the ThingSpeak channel for cloud storage and remote visualization. The program updates the channel at a 15-second interval.</p></div>
+</div></section>
+<section class="album-section"><h2 class="title">Monitoring and Alert Logic</h2><div class="album-panel"><ul><li><b>Temperature:</b> The code checks whether the DHT11 temperature reading is above 33°C.</li><li><b>Current:</b> The code checks whether the calculated current value is above 2.0 A.</li><li><b>Vibration:</b> A HIGH digital output from the vibration sensor is treated as an abnormal condition.</li><li><b>Alert output:</b> If any one of these conditions is true, the buzzer is activated.</li><li><b>Cloud fields:</b> ThingSpeak Field 1 receives temperature, Field 2 receives current and Field 3 receives vibration status.</li></ul><p>The implemented firmware uses sensor thresholds and condition checks for abnormal-condition alerts. It does not claim a trained machine-learning model.</p></div></section>
+<section class="album-section" id="features"><h2 class="title">Key Features</h2><div class="album-panel"><ul><li>Multi-parameter machine condition monitoring</li><li>ESP32-based sensor data acquisition and processing</li><li>Local readings on an I2C LCD</li><li>Automatic buzzer alert based on configured thresholds</li><li>Wi-Fi connectivity for remote cloud monitoring</li><li>ThingSpeak data storage and visualization</li></ul></div></section>
+<section class="album-section"><h2 class="title">Applications</h2><div class="album-panel"><ul><li>Manufacturing and industrial machinery</li><li>Motor and equipment condition monitoring</li><li>Power plants and industrial automation</li><li>Automobile and railway maintenance environments</li><li>Smart factory and facility monitoring</li></ul></div></section>
+<section class="album-section"><h2 class="title">Future Scope</h2><div class="album-panel"><ul><li>Apply machine-learning techniques using historical sensor data for more advanced failure prediction.</li><li>Add trend analysis and a more detailed cloud dashboard.</li><li>Integrate remote notifications for maintenance personnel.</li><li>Extend the system to monitor additional machine parameters and multiple machines.</li></ul></div></section>
 <div class="album-footer"><a class="btn" href="index.html#projects"><i class="ri-arrow-left-line"></i> Back to Projects</a></div>
 </main>
 <footer><h3>Vishal Kotalwar</h3><p>Electronics &amp; Telecommunication · Embedded Systems · IoT</p><p>© 2026 Vishal Kotalwar. All Rights Reserved.</p></footer>
